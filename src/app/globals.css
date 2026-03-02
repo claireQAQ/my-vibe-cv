@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-parchment: #FDF6E3;
+  --color-parchment-dark: #F0E8D0;
+  --color-morandi-green: #8BA89E;
+  --color-morandi-green-light: #E8F0EC;
+  --color-morandi-blue: #8BA4B5;
+  --color-morandi-blue-light: #E0EAF0;
+  --color-morandi-yellow: #C4A35A;
+  --color-morandi-yellow-light: #F5EDDB;
+  --color-ink: #3D3929;
+  --color-ink-light: #6B6355;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-hand: var(--font-gochi), "Comic Sans MS", cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #FDF6E3;
+  color: #3D3929;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.font-hand-cn {
+  font-family: "ZCOOL KuaiLe", var(--font-hand), cursive;
+}
+
+.red-circle {
+  position: relative;
+  display: inline;
+}
+
+.red-circle::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -10px;
+  right: -10px;
+  bottom: -5px;
+  border: 2.5px solid #D94F4F;
+  border-radius: 50%;
+  opacity: 0.75;
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+
+.marker-highlight {
+  background: linear-gradient(180deg, transparent 55%, rgba(196, 163, 90, 0.3) 55%);
+}
+
+.tape-strip {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 252, 220, 0.75) 0%,
+    rgba(255, 248, 200, 0.6) 100%
+  );
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
